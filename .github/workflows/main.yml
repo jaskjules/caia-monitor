@@ -1,0 +1,17 @@
+name: Monitor CAIA
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"   # co 10 minut (GitHub bywa spóźniony o kilka minut)
+  workflow_dispatch:          # przycisk "Run workflow" do ręcznego testu
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sprawdź dostępność kalendarza
+        run: python3 check_caia.py
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
